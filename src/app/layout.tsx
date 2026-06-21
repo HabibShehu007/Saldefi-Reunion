@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/home_components/Header";
+import ConditionalHeader from "@/components/home_components/ConditionalHeader";
 
 export const metadata: Metadata = {
   title: "SALDEFI Reunion",
@@ -15,7 +15,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="antialiased bg-slate-950 text-white">
-        <Header />
+        {/* This component safely checks the URL path and hides itself on /events and /members */}
+        <ConditionalHeader />
         {children}
       </body>
     </html>
