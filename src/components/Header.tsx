@@ -18,12 +18,12 @@ export default function Header() {
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const autocompleteRef = useRef<HTMLDivElement>(null);
 
-  // Search autocomplete database updated for accuracy
+  // Search autocomplete database updated for absolute section matching
   const searchableItems: SearchSuggestion[] = [
     { title: "Our Vision & Core Aims", targetId: "aims", type: "Section" },
     {
       title: "Members Profiles & Directory",
-      targetId: "profiles",
+      targetId: "members",
       type: "Section",
     },
     {
@@ -33,12 +33,12 @@ export default function Header() {
     },
     {
       title: "Eid Kabir 2026 Reunion",
-      targetId: "aims",
+      targetId: "events",
       type: "Timeline",
     },
     {
       title: "2027 Up Next / Stay Tuned Roadmap",
-      targetId: "contact",
+      targetId: "events",
       type: "Timeline",
     },
   ];
@@ -130,10 +130,10 @@ export default function Header() {
           </span>
         </div>
 
-        {/* DESKTOP CONTENT BLOCK */}
-        <div className="hidden md:flex items-center flex-1 justify-end gap-6 lg:gap-10">
-          {/* Main Desktop Links */}
-          <nav className="flex items-center gap-5 lg:gap-7 text-xs lg:text-sm font-semibold text-slate-200">
+        {/* DESKTOP CONTENT BLOCK - Updated layout to maximize primary nav room */}
+        <div className="hidden md:flex items-center flex-1 justify-between pl-8 lg:pl-16">
+          {/* Main Desktop Links pushed leftward in space container */}
+          <nav className="flex items-center gap-6 lg:gap-8 text-xs lg:text-sm font-semibold text-slate-200 ml-auto mr-8 lg:mr-12">
             <button
               onClick={() => scrollToSection("/")}
               className="relative py-1 group hover:text-amber-400 transition-colors"
@@ -149,15 +149,18 @@ export default function Header() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#d4af37] transition-all duration-300 group-hover:w-full" />
             </button>
 
-            {/* EXPANDED EVENTS MEGA DROPDOWN (Eid Kabir 2026 vs Stay Tuned 2027) */}
+            {/* EXPANDED EVENTS MEGA DROPDOWN */}
             <div className="relative group py-2">
-              <button className="flex items-center gap-1 py-1 hover:text-amber-400 text-slate-200 transition-colors focus:outline-none">
+              <button
+                onClick={() => scrollToSection("events")}
+                className="flex items-center gap-1 py-1 hover:text-amber-400 text-slate-200 transition-colors focus:outline-none"
+              >
                 <span>Events</span>
                 <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
               </button>
 
               {/* Dropdown Card */}
-              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-80 bg-[#001428] border border-slate-800 rounded-xl shadow-2xl p-4 opacity-0 pointer-events-none scale-95 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:scale-100 transition-all duration-200 origin-top z-50">
+              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-80 bg-[#001428] border border-slate-800 Flyout UI rounded-xl shadow-2xl p-4 opacity-0 pointer-events-none scale-95 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:scale-100 transition-all duration-200 origin-top z-50">
                 <div className="space-y-4">
                   <div className="border-b border-slate-800/80 pb-2">
                     <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
@@ -169,7 +172,10 @@ export default function Header() {
                   {/* 2026 - Eid Kabir Reunion */}
                   <div
                     className="group/item cursor-pointer"
-                    onClick={() => scrollToSection("aims")}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      scrollToSection("events");
+                    }}
                   >
                     <div className="flex items-center justify-between text-white font-bold text-xs mb-1">
                       <span>Eid Kabir Reunion (2026)</span>
@@ -182,7 +188,6 @@ export default function Header() {
                       memories, and establishing our roots.
                     </p>
 
-                    {/* Micro Event Image Preview Grid - Removed invalid fallback property */}
                     <div className="grid grid-cols-3 gap-1.5 pt-1 opacity-80 group-hover/item:opacity-100 transition-opacity">
                       <div className="relative h-10 bg-slate-800 rounded overflow-hidden border border-slate-700/50">
                         <Image
@@ -211,7 +216,10 @@ export default function Header() {
                   {/* 2027 - Up Next / Stay Tuned */}
                   <div
                     className="group/item cursor-pointer pt-3 border-t border-slate-800/50"
-                    onClick={() => scrollToSection("contact")}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      scrollToSection("events");
+                    }}
                   >
                     <div className="flex items-center justify-between text-white font-bold text-xs mb-1">
                       <span>Next Up 2027</span>
@@ -230,7 +238,7 @@ export default function Header() {
             </div>
 
             <button
-              onClick={() => scrollToSection("profiles")}
+              onClick={() => scrollToSection("members")}
               className="relative py-1 group hover:text-amber-400 transition-colors"
             >
               Members
@@ -245,8 +253,8 @@ export default function Header() {
             </button>
           </nav>
 
-          {/* Repositioned Desktop Search Bar with Autocomplete */}
-          <div ref={autocompleteRef} className="relative w-48 lg:w-64">
+          {/* Hard right aligned Search Bar layout */}
+          <div ref={autocompleteRef} className="relative w-44 lg:w-56 shrink-0">
             <div className="relative">
               <input
                 type="text"
@@ -357,7 +365,7 @@ export default function Header() {
                   <div
                     key={index}
                     onClick={() => scrollToSection(item.targetId)}
-                    className="p-2 border-b border-slate-800/60 text-xs text-slate-300 active:bg-slate-800 flex justify-between items-center"
+                    className="p-2 border-b border-slate-800/60 text-xs text-slate-300 active:bg-slate-800 flex justify-between items-center cursor-pointer"
                   >
                     <span>{item.title}</span>
                     <span className="text-[9px] text-amber-400 bg-amber-400/10 px-1 rounded">
@@ -369,7 +377,7 @@ export default function Header() {
             )}
           </div>
 
-          {/* Mobile Nav Links */}
+          {/* Mobile Nav Links pointing to correct IDs */}
           <button
             onClick={() => scrollToSection("/")}
             className="text-left text-sm font-medium text-slate-200 hover:text-amber-400 py-1 transition-colors"
@@ -382,17 +390,14 @@ export default function Header() {
           >
             Our Vision
           </button>
-
-          {/* Mobile Specific Timeline Section Headers aligned with Eid Kabir Rebrand */}
           <button
             onClick={() => scrollToSection("events")}
             className="text-left text-sm font-medium text-slate-200 hover:text-amber-400 py-1 transition-colors"
           >
-            Event
+            Events
           </button>
-
           <button
-            onClick={() => scrollToSection("profiles")}
+            onClick={() => scrollToSection("members")}
             className="text-left text-sm font-medium text-slate-200 hover:text-amber-400 py-1 transition-colors"
           >
             Members
