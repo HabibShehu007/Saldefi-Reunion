@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Heart, Users, Zap, TrendingUp, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Variant } from "framer-motion";
 
 export default function AimsSection() {
   // Track which card is tapped on mobile to show the text overlay
@@ -64,7 +64,7 @@ export default function AimsSection() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
+      transition: { duration: 0.5, ease: "easeOut" as const },
     },
   };
 
