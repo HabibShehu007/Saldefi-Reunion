@@ -79,50 +79,57 @@ export default function Footer() {
               progressive framework for sustainable community growth.
             </p>
 
-            {/* Social Media Links - Hardcoded layout fixes with explicit sizing blocks */}
+            {/* Social Media Links - Enhanced Visibility Layout */}
             <div className="flex items-center gap-3 pt-2">
+              {/* Facebook */}
               <a
                 href="#"
-                className="w-9 h-9 rounded-full bg-blue-600 hover:opacity-90 transition-opacity flex items-center justify-center shrink-0 shadow-sm"
+                className="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 transition-colors flex items-center justify-center shrink-0 shadow-md transform hover:-translate-y-0.5 duration-200"
                 title="Facebook"
               >
                 <img
                   src="https://cdn.simpleicons.org/facebook/%23FFFFFF"
                   alt="Facebook"
-                  className="w-4 h-4 block"
+                  className="w-5 h-5 block filter brightness-100 contrast-120"
                 />
               </a>
+
+              {/* X / Twitter */}
               <a
                 href="#"
-                className="w-9 h-9 rounded-full bg-black border border-slate-800 hover:opacity-90 transition-opacity flex items-center justify-center shrink-0 shadow-sm"
+                className="w-10 h-10 rounded-full bg-black border border-slate-700/60 hover:bg-slate-900 transition-colors flex items-center justify-center shrink-0 shadow-md transform hover:-translate-y-0.5 duration-200"
                 title="X / Twitter"
               >
                 <img
                   src="https://cdn.simpleicons.org/x/%23FFFFFF"
                   alt="X"
-                  className="w-3.5 h-3.5 block"
+                  className="w-4 h-4 block filter brightness-100 contrast-120"
                 />
               </a>
+
+              {/* WhatsApp Community */}
               <a
                 href="#"
-                className="w-9 h-9 rounded-full bg-[#25D366] hover:opacity-90 transition-opacity flex items-center justify-center shrink-0 shadow-sm"
+                className="w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#22c35e] transition-colors flex items-center justify-center shrink-0 shadow-md transform hover:-translate-y-0.5 duration-200"
                 title="WhatsApp Community"
               >
                 <img
                   src="https://cdn.simpleicons.org/whatsapp/%23FFFFFF"
                   alt="WhatsApp"
-                  className="w-4 h-4 block"
+                  className="w-5 h-5 block filter brightness-100 contrast-120"
                 />
               </a>
+
+              {/* Instagram */}
               <a
                 href="#"
-                className="w-9 h-9 rounded-full bg-pink-600 hover:opacity-90 transition-opacity flex items-center justify-center shrink-0 shadow-sm"
+                className="w-10 h-10 rounded-full bg-pink-600 hover:bg-pink-500 transition-colors flex items-center justify-center shrink-0 shadow-md transform hover:-translate-y-0.5 duration-200"
                 title="Instagram"
               >
                 <img
                   src="https://cdn.simpleicons.org/instagram/%23FFFFFF"
                   alt="Instagram"
-                  className="w-4 h-4 block"
+                  className="w-5 h-5 block filter brightness-100 contrast-120"
                 />
               </a>
             </div>
@@ -214,17 +221,11 @@ export default function Footer() {
         <div className="mx-auto max-w-7xl px-4 sm:px-12 lg:px-24 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-slate-400/80">
           <p>© 2026 Saldefi Development Union. All Rights Reserved.</p>
           <div className="flex items-center gap-4">
-            <Link
-              href="/privacy"
-              className="hover:text-amber-400 transition-colors"
-            >
+            <Link href="/" className="hover:text-amber-400 transition-colors">
               Privacy Policy
             </Link>
             <span className="text-slate-800">|</span>
-            <Link
-              href="/terms"
-              className="hover:text-amber-400 transition-colors"
-            >
+            <Link href="/" className="hover:text-amber-400 transition-colors">
               Terms of Service
             </Link>
           </div>
