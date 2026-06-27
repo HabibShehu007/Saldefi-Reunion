@@ -3,48 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, X, Award, Users } from "lucide-react";
-
-interface Member {
-  id: number;
-  name: string;
-  role: string;
-  image: string; // Will dynamically accept 1.png, 2.jpg, etc.
-  bio: string;
-  socials: {
-    whatsapp: string;
-    instagram: string;
-    snapchat: string;
-    twitter: string;
-  };
-}
+import { ArrowLeft, X, Users } from "lucide-react";
+// Import the centralized static dataset and the interface type
+import { unionMembers, Member } from "@/data/membersData";
 
 export default function AllMembersPage() {
   const [activeMember, setActiveMember] = useState<Member | null>(null);
-
-  // Structural Template Array structured from 1 to 10 for painless mapping later.
-  // When you are ready, just swap the extensions and names right here!
-  const allMembers: Member[] = Array.from({ length: 10 }, (_, index) => {
-    const id = index + 1;
-    return {
-      id,
-      name: `Union Member ${id}`,
-      role:
-        id === 1
-          ? "Executive Chairman"
-          : id === 2
-            ? "Technical Director"
-            : "Committee Member",
-      image: `/members_pics/${id}.jpg`, // Just update the extension (.png, .jpeg, .jpg) based on your folder!
-      bio: "This is a placeholder narrative profile biography. Once you settle down, you can completely customize this block with the real profile statement detailing their amazing contributions to the union network.",
-      socials: {
-        whatsapp: "https://wa.me/2348000000000",
-        instagram: "https://instagram.com",
-        snapchat: "https://snapchat.com",
-        twitter: "https://twitter.com",
-      },
-    };
-  });
 
   return (
     <main className="min-h-screen bg-[#0a192f] text-white py-16 sm:py-24">
@@ -78,7 +42,7 @@ export default function AllMembersPage() {
 
         {/* ULTRA-RESPONSIVE FULL GRID SYSTEM */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {allMembers.map((member) => (
+          {unionMembers.map((member) => (
             <div
               key={member.id}
               className="bg-[#0d223f] border border-slate-800/80 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between group hover:border-slate-700 transition-all duration-300 transform hover:-translate-y-1"
@@ -150,14 +114,14 @@ export default function AllMembersPage() {
             </button>
 
             {/* Layout Grid Split for Desktop Scaling */}
-            <div className="grid grid-cols-1 md:grid-cols-12 w-full">
-              {/* Image Split Frame */}
-              <div className="relative h-56 md:h-full min-h-[260px] md:col-span-5 bg-slate-900">
+            <div className="grid grid-cols-1 md:grid-cols-12 w-full items-stretch">
+              {/* Image Split Frame - HEIGHT INCREASED HERE */}
+              <div className="relative h-72 sm:h-80 md:h-auto min-h-[320px] md:col-span-5 bg-slate-900">
                 <Image
                   src={activeMember.image}
                   alt={activeMember.name}
                   fill
-                  className="object-cover"
+                  className="object-cover object-center"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#0d223f] via-transparent to-transparent md:hidden" />

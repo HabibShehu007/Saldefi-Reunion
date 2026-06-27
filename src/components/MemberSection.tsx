@@ -4,78 +4,14 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, X, Award } from "lucide-react";
-
-interface Member {
-  id: number;
-  name: string;
-  role: string;
-  image: string;
-  bio: string;
-  socials: {
-    whatsapp: string;
-    instagram: string;
-    snapchat: string;
-    twitter: string;
-  };
-}
+// Import the centralized static dataset and the interface type
+import { unionMembers, Member } from "@/data/membersData";
 
 export default function MemberSection() {
   const [activeMember, setActiveMember] = useState<Member | null>(null);
 
-  const highlightedMembers: Member[] = [
-    {
-      id: 1,
-      name: "Alhaji Shehu Ahmed",
-      role: "Chairman of the Occasion",
-      image: "/events/img1.jpeg",
-      bio: "A visionary leader dedicated to community growth and development. He steered the 2026 reunion with excellent direction, ensuring all setup goals were met perfectly.",
-      socials: {
-        whatsapp: "https://wa.me/2348000000000",
-        instagram: "https://instagram.com",
-        snapchat: "https://snapchat.com",
-        twitter: "https://twitter.com",
-      },
-    },
-    {
-      id: 2,
-      name: "Engr. Habib Shehu",
-      role: "Technical Committee Head",
-      image: "/members_pics/member2.jpg",
-      bio: "Oversees all digital architecture, system applications, and technical frameworks for the union network. Passionate about engineering smooth software solutions.",
-      socials: {
-        whatsapp: "https://wa.me/2348000000000",
-        instagram: "https://instagram.com",
-        snapchat: "https://snapchat.com",
-        twitter: "https://twitter.com",
-      },
-    },
-    {
-      id: 3,
-      name: "Khairat Bello",
-      role: "Welfare & Organising Secretary",
-      image: "/members_pics/member3.jpg",
-      bio: "The driving management force behind catering, hospitality, and venue coordination. She ensures every member feels at home during our annual gatherings.",
-      socials: {
-        whatsapp: "https://wa.me/2348000000000",
-        instagram: "https://instagram.com",
-        snapchat: "https://snapchat.com",
-        twitter: "https://twitter.com",
-      },
-    },
-    {
-      id: 4,
-      name: "Bello Katsina",
-      role: "Finance Director",
-      image: "/members_pics/member4.jpg",
-      bio: "Manages budget plans, international hosting accounts, and financial bookkeeping. He keeps our financial pipelines transparent, secure, and fully optimized.",
-      socials: {
-        whatsapp: "https://wa.me/2348000000000",
-        instagram: "https://instagram.com",
-        snapchat: "https://snapchat.com",
-        twitter: "https://twitter.com",
-      },
-    },
-  ];
+  // Take only the first 4 members for the homepage highlighted card deck
+  const highlightedMembers = unionMembers.slice(0, 4);
 
   return (
     <section
@@ -161,38 +97,33 @@ export default function MemberSection() {
           onClick={() => setActiveMember(null)}
         />
 
+        {/* ONLY render the layout once activeMember is true on the client */}
         {activeMember && (
-          <div
-            className={`relative bg-[#0d223f] border border-slate-800 max-w-lg md:max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl z-10 text-left transition-all duration-300 transform ${
-              activeMember
-                ? "scale-100 translate-y-0 opacity-100"
-                : "scale-95 translate-y-4 opacity-0"
-            }`}
-          >
+          <div className="relative bg-[#0d223f] border border-slate-800 max-w-lg md:max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl z-10 text-left transition-all duration-300 transform max-h-[90vh] flex flex-col">
             {/* Close Button */}
             <button
               onClick={() => setActiveMember(null)}
-              className="absolute top-4 right-4 p-2 rounded-xl bg-slate-900/60 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-800/60 transition-colors z-30"
+              className="absolute top-4 right-4 p-2 rounded-xl bg-slate-900/80 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-800/60 transition-colors z-30 shadow-lg"
             >
               <X className="h-4 w-4" />
             </button>
 
-            {/* Layout Grid Split for Desktop Scaling */}
-            <div className="grid grid-cols-1 md:grid-cols-12 w-full">
-              {/* Image Split Frame */}
-              <div className="relative h-56 md:h-full min-h-[240px] md:col-span-5 bg-slate-900">
+            {/* Layout Grid Split Panel */}
+            <div className="grid grid-cols-1 md:grid-cols-12 w-full overflow-y-auto md:overflow-visible items-stretch">
+              {/* Image Frame - Complete display on mobile */}
+              <div className="relative h-72 sm:h-80 md:h-auto min-h-[320px] md:col-span-5 bg-slate-900">
                 <Image
                   src={activeMember.image}
                   alt={activeMember.name}
                   fill
-                  className="object-cover"
+                  className="object-cover object-center"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#0d223f] via-transparent to-transparent md:hidden" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0d223f]/20 via-transparent to-transparent hidden md:block" />
               </div>
 
-              {/* Data Space Split Frame */}
-              <div className="p-6 md:p-8 md:col-span-7 flex flex-col justify-between space-y-5">
+              {/* Data Content */}
+              <div className="p-6 md:p-8 md:col-span-7 flex flex-col justify-between space-y-6 bg-[#0d223f]">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
                     {activeMember.name}
@@ -206,70 +137,62 @@ export default function MemberSection() {
                   </p>
                 </div>
 
-                {/* Brand Identity Integrations */}
+                {/* Social Brand Connect */}
                 <div className="border-t border-slate-800/80 pt-4 space-y-3">
                   <h4 className="text-[10px] uppercase font-bold text-slate-400 tracking-widest">
                     Connect with Member
                   </h4>
 
                   <div className="flex items-center gap-3.5">
-                    {/* WhatsApp Cloud Brand Icon */}
                     <a
                       href={activeMember.socials.whatsapp}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-10 h-10 rounded-xl bg-slate-800/60 hover:bg-[#25D366]/10 border border-slate-700/50 hover:border-[#25D366]/40 transition-all duration-200 flex items-center justify-center group/icon"
-                      title="WhatsApp"
+                      className="w-10 h-10 rounded-xl bg-slate-800/60 hover:bg-[#25D366]/10 border border-slate-700/50 hover:border-[#25D366]/40 transition-all duration-200 flex items-center justify-center"
                     >
                       <img
                         src="https://cdn.simpleicons.org/whatsapp/%2325D366"
                         alt="WhatsApp"
-                        className="w-5 h-5 transition-transform duration-200 group-hover/icon:scale-110"
+                        className="w-5 h-5"
                       />
                     </a>
 
-                    {/* Instagram Cloud Brand Icon */}
                     <a
                       href={activeMember.socials.instagram}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-10 h-10 rounded-xl bg-slate-800/60 hover:bg-[#E4405F]/10 border border-slate-700/50 hover:border-[#E4405F]/40 transition-all duration-200 flex items-center justify-center group/icon"
-                      title="Instagram"
+                      className="w-10 h-10 rounded-xl bg-slate-800/60 hover:bg-[#E4405F]/10 border border-slate-700/50 hover:border-[#E4405F]/40 transition-all duration-200 flex items-center justify-center"
                     >
                       <img
                         src="https://cdn.simpleicons.org/instagram/%23E4405F"
                         alt="Instagram"
-                        className="w-5 h-5 transition-transform duration-200 group-hover/icon:scale-110"
+                        className="w-5 h-5"
                       />
                     </a>
 
-                    {/* Snapchat Cloud Brand Icon */}
                     <a
                       href={activeMember.socials.snapchat}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-10 h-10 rounded-xl bg-slate-800/60 hover:bg-[#FFFC00]/10 border border-slate-700/50 hover:border-[#FFFC00]/40 transition-all duration-200 flex items-center justify-center group/icon"
-                      title="Snapchat"
+                      className="w-10 h-10 rounded-xl bg-slate-800/60 hover:bg-[#FFFC00]/10 border border-slate-700/50 hover:border-[#FFFC00]/40 transition-all duration-200 flex items-center justify-center"
                     >
                       <img
                         src="https://cdn.simpleicons.org/snapchat/%23FFFC00"
                         alt="Snapchat"
-                        className="w-5 h-5 transition-transform duration-200 group-hover/icon:scale-110"
+                        className="w-5 h-5"
                       />
                     </a>
 
-                    {/* X / Twitter Cloud Brand Icon */}
                     <a
                       href={activeMember.socials.twitter}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-10 h-10 rounded-xl bg-slate-800/60 hover:bg-[#000000]/10 border border-slate-700/50 hover:border-[#ffffff]/40 transition-all duration-200 flex items-center justify-center group/icon"
-                      title="X / Twitter"
+                      className="w-10 h-10 rounded-xl bg-slate-800/60 hover:bg-[#000000]/10 border border-slate-700/50 hover:border-[#ffffff]/40 transition-all duration-200 flex items-center justify-center"
                     >
                       <img
                         src="https://cdn.simpleicons.org/x/%23FFFFFF"
                         alt="X"
-                        className="w-4 h-4 transition-transform duration-200 group-hover/icon:scale-110"
+                        className="w-4 h-4"
                       />
                     </a>
                   </div>

@@ -30,7 +30,7 @@ export default function HeroSection() {
       {/* Background Image: using hero.jpg for the group shot */}
       <div className="absolute inset-0 z-0 h-full w-full">
         <Image
-          src="/hero.png"
+          src="/hero2.jpg"
           alt="International Katsina Schools Students"
           fill
           priority
@@ -89,7 +89,7 @@ export default function HeroSection() {
             </Link>
 
             <Link
-              href="#contact"
+              href="#contacts"
               className="w-full sm:w-auto text-center rounded-xl bg-white/10 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-white/20 backdrop-blur-md transition-all duration-200 border border-white/20 active:scale-95"
             >
               Get In Touch
